@@ -1,0 +1,73 @@
+{
+  "name": "tokguard",
+  "displayName": "TokGuard — AI Token Diet & Secret Shield",
+  "description": "Real-time workspace token weight monitor, AI quota diet optimizer, and local secret firewall for Antigravity, Cursor, and VS Code.",
+  "version": "1.0.0",
+  "publisher": "tokguard-labs",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "tokens",
+    "cursor",
+    "antigravity",
+    "copilot",
+    "security",
+    "secrets",
+    "mcp",
+    "context",
+    "env"
+  ],
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sasaleb21/tokguard.git"
+  },
+  "homepage": "https://sasaleb21.github.io/tokguard/",
+  "bugs": {
+    "url": "https://github.com/Sasaleb21/tokguard/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokguard.openDashboard",
+        "title": "TokGuard: Open Dashboard"
+      },
+      {
+        "command": "tokguard.scanNow",
+        "title": "TokGuard: Scan Workspace Now"
+      },
+      {
+        "command": "tokguard.activateLicense",
+        "title": "TokGuard: Activate PRO License"
+      },
+      {
+        "command": "tokguard.copyTelemetry",
+        "title": "TokGuard: Copy AI Diagnostic Telemetry Bundle"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --minify",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run typecheck && npm run compile && npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3"
+  }
+}

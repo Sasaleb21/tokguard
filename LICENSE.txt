@@ -1,0 +1,11 @@
+Copyright (c) 2026 TokGuard Labs. All rights reserved.
+
+This software and associated documentation files (the "Software") are the
+proprietary property of TokGuard Labs. Permission is granted to install and
+use the compiled extension package in accordance with the applicable TokGuard
+Free or PRO license terms. Redistribution, reverse engineering, or resale of
+the Software without prior written consent from TokGuard Labs is prohibited.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
