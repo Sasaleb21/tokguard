@@ -1,88 +1,84 @@
 # TokGuard — AI Token Diet & Secret Shield
 
-**Stop burning AI quotas and leaking `.env` secrets.**
+Real-time workspace token weight monitor and local secret firewall for VS Code, Cursor, and Google Antigravity — 100% local, zero telemetry, zero native or WASM dependencies.
 
-TokGuard is a 100% local IDE extension for **Google Antigravity**, **Cursor**, and **VS Code** that monitors your workspace token weight in real time, eliminates AI quota killers in one click, and protects sensitive credentials across `.cursorignore`, `.aiignore`, and `.geminiignore`.
+![TokGuard Token Diet](media/token-diet.png)
+*Token Diet identifies heavy non-source Quota Killers (lockfiles, build artifacts, logs, large dumps) and excludes them across `.cursorignore`, `.aiignore`, and `.geminiignore` without overwriting your rules.*
 
-Zero cloud. Zero API fees. Zero native binaries or WASM dependencies.
-
-- **Official Website & Live Demo**: [https://sasaleb21.github.io/tokguard/](https://sasaleb21.github.io/tokguard/)
-- **Source & Issue Tracker**: [https://github.com/Sasaleb21/tokguard](https://github.com/Sasaleb21/tokguard)
-- **PRO Lifetime License ($29 one-time)**: [https://buy.polar.sh/polar_cl_ASXiHBiyEUTPol55Zcqq00c0sWGUfqainZOmM1aMi2S](https://buy.polar.sh/polar_cl_ASXiHBiyEUTPol55Zcqq00c0sWGUfqainZOmM1aMi2S)
+![TokGuard Dashboard](media/dashboard.png)
+*Real-time context weight tracking against a 200k token reference window, local `.env` and API key exposure detection, and live status bar alerts inside your IDE.*
 
 ---
 
-## Why TokGuard?
+## Install in 10 seconds
 
-AI coding agents and MCP servers automatically index files across your workspace. Left unchecked:
-
-- Lockfiles (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`), compiled bundles (`dist/`, `build/`, `.next/`, `coverage/`), source maps, logs, and large data dumps silently consume hundreds of thousands of context tokens.
-- Sensitive files (`.env`, `*.pem`, `*.key`, `id_rsa*`, `*credentials*.json`, `*serviceAccount*.json`, `secrets.*`) and hardcoded API keys can be exposed to external model contexts.
-
-TokGuard gives you instant visibility in your status bar and enforces clean, non-destructive ignore shields without ever overwriting your existing ignore rules.
-
----
-
-## Core Capabilities
-
-### 1. Real-Time Token Weight Monitor
-- Live status bar indicator displaying active AI token weight, context window pressure (against a 200k token reference), and secret exposure alerts.
-- Fast, pure-TypeScript token estimator calibrated for source code, camelCase/snake_case identifiers, punctuation, and JSON/lockfile structures.
-- Ranks your Top 15 Quota Killers so you know exactly which files bloat your AI context.
-
-### 2. Local Secret Firewall
-- Scans locally for exposed sensitive files (`.env`, `.env.*` excluding `.env.example`, `*.pem`, `*.key`, `id_rsa*`, `*credentials*.json`, `*serviceAccount*.json`, `secrets.*`).
-- Detects inline credentials in source code: AWS Access Keys, OpenAI / Anthropic keys, Stripe Live keys, GitHub tokens, Google API keys, and Private Key headers.
-- Watches file saves and creations in real time to alert you immediately if an unshielded secret appears.
-- Secret values are **never** stored, logged, or transmitted.
-
-### 3. Managed Agent Ignore Optimizer
-- Synchronizes `.cursorignore`, `.aiignore`, and `.geminiignore` using a clearly delimited block:
-  ```text
-  # >>> TOKGUARD MANAGED SHIELD >>>
-  ...
-  # <<< TOKGUARD MANAGED SHIELD <<<
+- **VS Code:** Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=tokguard-labs.tokguard) or run:
+  ```bash
+  code --install-extension tokguard-labs.tokguard
   ```
-- Existing user-authored ignore rules outside the managed block are always preserved untouched.
+- **Cursor / Google Antigravity (Open VSX):** Install from the [Open VSX Registry](https://open-vsx.org/extension/tokguard-labs/tokguard) (search `TokGuard` or `tokguard-labs.tokguard` in Extensions).
+- **Manual `.vsix` install:** Download the latest package from [GitHub Releases](https://github.com/Sasaleb21/tokguard/releases/latest) and run `Extensions: Install from VSIX...`.
 
 ---
 
-## Free vs. PRO Lifetime ($29)
+## How It Works
 
-| Feature | Free ($0 forever) | PRO Lifetime ($29 one-time) |
-| --- | --- | --- |
-| Real-time status bar token monitor | Included | Included |
-| Full local workspace token & Quota Killer scan | Unlimited | Unlimited |
-| Local secret & `.env` exposure detection | Unlimited | Unlimited |
-| Managed Secret Shield (`.cursorignore`, `.aiignore`, `.geminiignore`) | Up to 1 workspace | Unlimited workspaces |
-| 1-Click Token Diet (auto-exclude all Quota Killers) | — | Included |
-| Full multi-project real-time secret firewall | 1 workspace | All workspaces |
-| Lifetime updates & instant Polar.sh key activation | — | Included |
+AI coding agents and MCP servers automatically index workspace files. Unmanaged lockfiles, compiled bundles, and `.env` files silently inflate context windows and risk exposing credentials to external LLMs.
 
-**[Unlock TokGuard PRO Lifetime ($29 one-time) on Polar.sh](https://buy.polar.sh/polar_cl_ASXiHBiyEUTPol55Zcqq00c0sWGUfqainZOmM1aMi2S)**
+- **Pure-TypeScript Token Estimator:** Fast linear-time estimator calibrated for source code, camelCase/snake_case identifiers, punctuation, and structured JSON/lockfiles — zero tiktoken native addons, zero WASM overhead. Files larger than 5 MB are sampled or flagged as heavy binaries without loading them into RAM.
+- **Quota Killer Detection:** Flags files above 8,000 tokens as well as `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `*.min.js`, `*.min.css`, `*.map`, `*.log`, `dist/`, `build/`, `.next/`, `out/`, `coverage/`, and oversized `.csv`/`.sql`/`.json` files.
+- **Local Secret Firewall:** Detects sensitive files (`.env`, `.env.*` excluding `.env.example`, `*.pem`, `*.key`, `id_rsa*`, `*credentials*.json`, `*serviceAccount*.json`, `secrets.*`) and inline secrets (AWS `AKIA...`, OpenAI/Anthropic `sk-...`, Stripe `sk_live_...`, GitHub `gh[pousr]_...`, Google `AIza...`, and private key headers). Watches `onDidSaveTextDocument` and `onDidCreateFiles` to warn you in real time if an unshielded secret appears.
+- **Live Status Bar:** Displays active AI context weight and exposure state (`$(shield) 38.4k tok | Shielded`, `$(flame) 214.0k tok | Diet needed`, or `$(warning) 38.4k tok | 2 secrets exposed`).
 
-No recurring subscription. Payments and VAT are handled securely by Polar.sh. After checkout, paste your license key inside the TokGuard Dashboard or run `TokGuard: Activate PRO License`.
-
----
-
-## Commands
+### Commands
 
 Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`):
 
-- `TokGuard: Open Dashboard` — Open the interactive Token Diet & Secret Firewall dashboard.
-- `TokGuard: Scan Workspace Now` — Run an immediate full local workspace scan.
+- `TokGuard: Open Dashboard` — Open the interactive Token Diet and Secret Firewall webview.
+- `TokGuard: Scan Workspace Now` — Run an immediate local workspace scan.
 - `TokGuard: Activate PRO License` — Validate and activate a Polar.sh PRO Lifetime license key.
-- `TokGuard: Copy AI Diagnostic Telemetry Bundle` — Copy an anonymized diagnostic JSON bundle to your clipboard.
+- `TokGuard: Copy AI Diagnostic Telemetry Bundle` — Copy a strictly anonymized local diagnostic JSON snapshot to your clipboard (never uploaded).
+
+### Managed Agent Ignore Files
+
+TokGuard synchronizes `.cursorignore`, `.aiignore`, and `.geminiignore` using a delimited block so your existing custom ignore rules are always preserved untouched:
+
+```text
+# >>> TOKGUARD MANAGED SHIELD >>>
+# Auto-managed by TokGuard. User rules outside this block are preserved.
+.env
+dist/
+package-lock.json
+# <<< TOKGUARD MANAGED SHIELD <<<
+```
+
+### Local Privacy Guarantees
+
+- **100% Local Execution:** All workspace traversal, token estimation, and secret regex matching execute locally inside your IDE extension host.
+- **Zero Telemetry:** No analytics, usage beacons, or file metadata are ever transmitted anywhere.
+- **Zero Secret Storage:** Inline secret findings keep only `{ filePath, line, secretType }` in memory — matched secret values are never stored, logged, or displayed.
+- **Anonymous Workspace Tracking:** Free-tier workspace counting hashes normalized paths locally with one-way SHA-256.
+- **Single Optional Network Call:** The only outbound HTTP request occurs when you explicitly validate a Polar.sh PRO license key.
 
 ---
 
-## Privacy & Architecture
+## Free vs PRO
 
-- **100% Local Execution**: Workspace traversal, token estimation, and secret pattern matching run strictly inside your local IDE extension host.
-- **Zero Secret Storage**: Inline secret findings record only `{ filePath, line, secretType }` — never the matched credential.
-- **Anonymous Project Hashing**: Free-tier workspace counting uses one-way SHA-256 hashes of normalized workspace paths.
-- **Minimal Network Footprint**: The only outbound request is an explicit Polar.sh license validation call when you activate a PRO key.
+| Capability | Free ($0 forever) | PRO Lifetime ($29 one-time) |
+| --- | --- | --- |
+| Real-time status bar token monitor | Included | Included |
+| Full local workspace token & Quota Killer scan | Unlimited | Unlimited |
+| Local `.env` & inline secret detection | Unlimited | Unlimited |
+| Managed Secret Shield (`.cursorignore`, `.aiignore`, `.geminiignore`) | Up to 1 workspace | Unlimited workspaces |
+| 1-Click Token Diet (auto-exclude all Quota Killers) | — | Included |
+| Multi-project real-time secret firewall | 1 workspace | All workspaces |
+| Lifetime updates (no subscription) | — | Included |
 
----
+- **Official Website & Interactive Demo:** [https://sasaleb21.github.io/tokguard/](https://sasaleb21.github.io/tokguard/)
+- **Unlock PRO Lifetime ($29 one-time via Polar.sh):** [https://buy.polar.sh/polar_cl_ASXiHBiyEUTPol55Zcqq00c0sWGUfqainZOmM1aMi2S](https://buy.polar.sh/polar_cl_ASXiHBiyEUTPol55Zcqq00c0sWGUfqainZOmM1aMi2S)
+
+## License
+
+This repository is **source-available** so every developer can independently inspect and audit TokGuard's 100% local scanning, ignore-file management, and zero-telemetry architecture. See [LICENSE.txt](LICENSE.txt) for full terms.
 
 Copyright (c) 2026 TokGuard Labs. All rights reserved.
