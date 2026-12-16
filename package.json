@@ -2,7 +2,7 @@
   "name": "tokguard",
   "displayName": "TokGuard — AI Token Diet & Secret Shield",
   "description": "Real-time workspace token weight monitor, AI quota diet optimizer, and local secret firewall for Antigravity, Cursor, and VS Code.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "tokguard-labs",
   "engines": {
     "vscode": "^1.85.0"

@@ -4,7 +4,7 @@ export const POLAR_VALIDATE_URL: string =
   "https://api.polar.sh/v1/customer-portal/license-keys/validate";
 export const POLAR_CHECKOUT_URL: string =
   "https://buy.polar.sh/polar_cl_ASXiHBiyEUTPol55Zcqq00c0sWGUfqainZOmM1aMi2S";
-export const EXTENSION_VERSION = "1.0.0";
+export const EXTENSION_VERSION = "1.0.1";
 export const FREE_PROTECTED_PROJECT_LIMIT = 1;
 export const CONTEXT_WINDOW_REFERENCE = 200000;
 

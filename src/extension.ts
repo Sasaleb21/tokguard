@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { POLAR_CHECKOUT_URL } from "./config";
 import { LicenseManager } from "./licenseManager";
 import { ScanReport, scanWorkspace } from "./scanner";
 import { ShieldEngine } from "./shieldEngine";
@@ -172,6 +173,19 @@ export function activate(context: vscode.ExtensionContext): void {
       if (res.success) {
         await runWorkspaceScan();
         void vscode.window.showInformationMessage(`TokGuard: ${res.message}`);
+      } else if (res.upgradeRequired) {
+        TokGuardDashboardPanel.updateIfOpen(latestReport, false, {
+          kind: "warning",
+          text: res.message,
+          showUpgradeCta: true,
+        });
+        void vscode.window
+          .showInformationMessage(res.message, "Unlock PRO ($29)")
+          .then((selection) => {
+            if (selection === "Unlock PRO ($29)") {
+              void vscode.env.openExternal(vscode.Uri.parse(POLAR_CHECKOUT_URL));
+            }
+          });
       } else {
         void vscode.window.showWarningMessage(`TokGuard: ${res.message}`);
       }

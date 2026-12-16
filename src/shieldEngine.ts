@@ -71,24 +71,19 @@ export class ShieldEngine {
       }
     }
 
-    // Fallback: if all currently listed items are already shielded, ensure existing sensitive paths remain covered
     if (patterns.size === 0) {
-      for (const sf of findings.sensitiveFiles) {
-        patterns.add(normalizeRelativePath(sf.relativePath));
-      }
-      for (const finding of findings.secretFindings) {
-        patterns.add(normalizeRelativePath(finding.filePath));
-      }
-    }
-
-    if (patterns.size === 0) {
+      const hasAlreadyShielded =
+        findings.sensitiveFiles.length > 0 ||
+        findings.secretFindings.length > 0;
       return {
         success: true,
         upgradeRequired: false,
         reason: "nothing_to_shield",
         filesUpdated: [],
         entriesAdded: 0,
-        message: "No exposed sensitive files or secrets require shielding.",
+        message: hasAlreadyShielded
+          ? "All detected sensitive files and secrets are already shielded."
+          : "No exposed sensitive files or secrets require shielding.",
       };
     }
 

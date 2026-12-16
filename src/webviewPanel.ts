@@ -28,6 +28,7 @@ interface DashboardPayload {
     kind: "success" | "warning" | "error" | "info";
     text: string;
     scope?: "global" | "license";
+    showUpgradeCta?: boolean;
   };
 }
 
@@ -114,9 +115,13 @@ export class TokGuardDashboardPanel {
     return instance;
   }
 
-  public static updateIfOpen(report: ScanReport | null, scanning = false): void {
+  public static updateIfOpen(
+    report: ScanReport | null,
+    scanning = false,
+    notice?: DashboardPayload["notice"]
+  ): void {
     if (TokGuardDashboardPanel.currentPanel) {
-      TokGuardDashboardPanel.currentPanel.updateState(report, scanning);
+      TokGuardDashboardPanel.currentPanel.updateState(report, scanning, notice);
     }
   }
 
@@ -191,7 +196,9 @@ export class TokGuardDashboardPanel {
             this.updateState(this.latestReport, false, {
               kind: "warning",
               text: result.message,
+              showUpgradeCta: true,
             });
+            this.promptNativeUpgradeNotification(result.message);
             return;
           }
           const updatedReport = await this.handlers.onRescan();
@@ -217,7 +224,9 @@ export class TokGuardDashboardPanel {
             this.updateState(this.latestReport, false, {
               kind: "warning",
               text: result.message,
+              showUpgradeCta: true,
             });
+            this.promptNativeUpgradeNotification(result.message);
             return;
           }
           const updatedReport = await this.handlers.onRescan();
@@ -287,6 +296,16 @@ export class TokGuardDashboardPanel {
         text: "An unexpected error occurred. Copy the diagnostic telemetry bundle for details.",
       });
     }
+  }
+
+  private promptNativeUpgradeNotification(message: string): void {
+    void vscode.window
+      .showInformationMessage(message, "Unlock PRO ($29)")
+      .then((selection) => {
+        if (selection === "Unlock PRO ($29)") {
+          void vscode.env.openExternal(vscode.Uri.parse(POLAR_CHECKOUT_URL));
+        }
+      });
   }
 
   private buildHtml(): string {
@@ -501,7 +520,16 @@ export class TokGuardDashboardPanel {
     }
 
     .notice.visible {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .notice-text {
+      flex: 1;
+      min-width: 200px;
     }
 
     .notice.success {
@@ -979,7 +1007,24 @@ export class TokGuardDashboardPanel {
           return;
         }
         elNotice.className = "notice visible " + notice.kind;
-        elNotice.textContent = notice.text;
+        elNotice.textContent = "";
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "notice-text";
+        textSpan.textContent = notice.text;
+        elNotice.appendChild(textSpan);
+
+        if (notice.showUpgradeCta) {
+          const ctaBtn = document.createElement("button");
+          ctaBtn.type = "button";
+          ctaBtn.className = "btn btn-primary";
+          ctaBtn.textContent = "Unlock Lifetime PRO ($29)";
+          ctaBtn.addEventListener("click", function () {
+            vscode.postMessage({ type: "openCheckout" });
+          });
+          elNotice.appendChild(ctaBtn);
+          elNotice.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
       }
 
       function renderSecrets(report) {
